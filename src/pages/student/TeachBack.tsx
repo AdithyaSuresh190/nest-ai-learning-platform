@@ -22,8 +22,8 @@ export function TeachBack() {
   const [isReading, setIsReading] = useState(false);
 
   if (!user) return null;
-  const myLessons = mockLessons.filter((l) => l.assignedTo.includes(user.id));
-  const pastSubmissions = mockTeachBacks.filter((t) => t.studentId === user.id);
+  const myLessons = mockLessons;
+  const pastSubmissions = mockTeachBacks;
 
   const handleSubmit = async () => {
     if (!text.trim()) return;

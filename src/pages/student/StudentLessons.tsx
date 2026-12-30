@@ -12,7 +12,7 @@ export function StudentLessons() {
   const [filterSubject, setFilterSubject] = useState('all');
   if (!user) return null;
 
-  const myLessons = mockLessons.filter((l) => l.assignedTo.includes(user.id));
+  const myLessons = mockLessons;
   const subjects = ['all', ...Array.from(new Set(myLessons.map((l) => l.subject)))];
 
   const filtered = myLessons.filter((l) => {

@@ -9,11 +9,11 @@ export function StudentDashboard() {
   const navigate = useNavigate();
   if (!user) return null;
 
-  const myLessons = mockLessons.filter((l) => l.assignedTo.includes(user.id));
+  const myLessons = mockLessons;
   const inProgress = myLessons.filter((l) => l.status === 'in-progress');
   const notStarted = myLessons.filter((l) => l.status === 'not-started');
   const completed = myLessons.filter((l) => l.status === 'completed');
-  const myProgress = mockProgress.filter((p) => p.studentId === user.id);
+  const myProgress = mockProgress;
   const recommendations = mockInsights.filter((i) => i.type === 'recommendation');
   const avgScore = myProgress.length > 0
     ? Math.round(myProgress.reduce((sum, p) => sum + p.score, 0) / myProgress.length)

@@ -17,7 +17,7 @@ export function StudentActivities() {
   const navigate = useNavigate();
   if (!user) return null;
 
-  const myLessons = mockLessons.filter((l) => l.assignedTo.includes(user.id));
+  const myLessons = mockLessons;
   const allActivities = myLessons.flatMap((l) => l.activities.map((a) => ({ ...a, lesson: l })));
 
   // Group by type

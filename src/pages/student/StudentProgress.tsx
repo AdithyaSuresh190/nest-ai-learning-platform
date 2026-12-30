@@ -7,9 +7,9 @@ export function StudentProgress() {
   const { user } = useAuth();
   if (!user) return null;
 
-  const myProgress = mockProgress.filter((p) => p.studentId === user.id);
-  const myInsights = mockInsights.filter((i) => i.studentId === user.id);
-  const completedLessons = mockLessons.filter((l) => l.assignedTo.includes(user.id) && l.status === 'completed');
+  const myProgress = mockProgress;
+  const myInsights = mockInsights;
+  const completedLessons = mockLessons.filter((l) => l.status === 'completed');
 
   const avgScore = myProgress.length > 0
     ? Math.round(myProgress.reduce((sum, p) => sum + p.score, 0) / myProgress.length)
